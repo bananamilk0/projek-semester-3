@@ -1,0 +1,1266 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #A0522D; /* Warna Cokelat Bata */
+    --text-dark: #1a1a1a;
+    --text-light: #f4f4f4;
+    --bg-dark: #121212;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: #fcfcfc;
+    color: var(--text-dark);
+}
+
+/* Typography Umum */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin: 40px 0;
+    font-style: italic;
+    color: var(--text-dark);
+}
+
+/* BUTTONS */
+.btn {
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 2px;
+    font-weight: 500;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+    margin-left: 10px;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+/* HERO SECTION */
+.hero-section {
+    /* Ganti URL ini dengan gambar background hero Anda sendiri */
+    /* Masukkan nama file gambar Anda di sini */
+    background: url('img/wallpaper.png');
+    /* Agar ukuran gambar menyesuaikan layar penuh tanpa gepeng */
+    background-size: cover;
+    /* Posisi gambar di tengah */
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5%;
+    /* Warna teks */
+    color: rgb(2, 142, 39);
+    position: relative;
+}
+
+.navbar {
+    /* GANTI 'absolute' MENJADI 'fixed' */
+    position: fixed; 
+    
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    
+    /* Warna transparan yang tadi Anda minta */
+    background-color: rgba(0, 0, 0, 0.6); 
+    
+    /* PENTING: z-index harus tinggi agar navbar tidak tertutup gambar produk saat di-scroll */
+    z-index: 9999;
+    
+    /* Opsional: Efek transisi halus jika nanti ingin mengubah warna saat scroll */
+    transition: 0.3s;
+}
+
+/* Pastikan warna teks di dalamnya PUTIH agar kontras */
+.navbar .logo,
+.navbar .nav-links a {
+    color: #ffffff; 
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: #eebb99; /* Warna Emas/Krem */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ddd;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.sub-headline {
+    color: #004225;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+/* ========================================= */
+/* STYLE UNTUK WELCOME LEAF SECTION */
+/* ========================================= */
+
+.welcome-section {
+    padding: 100px 5%;
+    background: 
+        /* 1. Lapisan Putih Transparan (0.9 artinya 90% putih, sangat tipis gambarnya) */
+        linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+        
+        /* 2. Gambar Background (Ganti URL ini dengan gambar Anda) */
+        url('img/bg.jpg');
+    
+    background-size: cover;      /* Agar gambar memenuhi area */
+    background-position: center; /* Posisi di tengah */
+    
+    /* OPSIONAL: Efek Parallax (Gambar diam saat discroll) - Keren! */
+    background-attachment: fixed;
+    overflow: hidden; /* Mencegah scrollbar horizontal jika ada elemen keluar */
+}
+
+.welcome-container {
+    display: flex;
+    align-items: center; /* Vertikal tengah */
+    justify-content: space-between;
+    gap: 60px; /* Jarak antara teks dan gambar */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- STYLING KONTEN KIRI --- */
+.welcome-content {
+    flex: 1; /* Mengambil 50% ruang */
+    max-width: 600px;
+}
+
+.welcome-text {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+.welcome-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 40px;
+}
+
+.welcome-list li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* Ikon Centang */
+.icon-check {
+    color: var(--orange-theme); /* Menggunakan warna oranye tema Anda */
+    font-size: 1.2rem;
+    margin-right: 15px;
+    margin-top: 3px; /* Penyesuaian posisi vertikal */
+}
+
+/* --- STYLING GAMBAR DAUN KANAN (THE MAGIC) --- */
+.welcome-image-leaf {
+    flex: 1; /* Mengambil 50% ruang */
+    position: relative;
+    height: 500px; /* Tinggi area gambar */
+    
+    /* INI KUNCINYA: Membuat bentuk organik seperti daun/tetesan air
+       Menggunakan 8 nilai border-radius yang berbeda */
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    
+    overflow: hidden; /* Memotong gambar agar mengikuti bentuk border-radius */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); /* Bayangan lembut */
+    
+    /* Sedikit rotasi agar terlihat lebih alami */
+    transform: rotate(-5deg); 
+    transition: all 0.5s ease;
+}
+
+/* Efek interaktif saat di-hover */
+.welcome-image-leaf:hover {
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; /* Berubah jadi agak bulat */
+    transform: rotate(0deg) scale(1.02);
+}
+
+.welcome-image-leaf img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Gambar memenuhi area tanpa gepeng */
+    
+    /* Melawan rotasi wadahnya agar gambar di dalamnya tetap terlihat lurus */
+    transform: rotate(5deg) scale(1.1); 
+    transition: all 0.5s ease;
+}
+
+.welcome-image-leaf:hover img {
+    transform: rotate(0deg) scale(1.15); /* Zoom sedikit saat hover */
+}
+
+
+/* --- RESPONSIVE UNTUK HP/TABLET --- */
+@media (max-width: 968px) {
+    .welcome-container {
+        flex-direction: column; /* Tumpuk ke bawah di layar kecil */
+        text-align: center;
+        gap: 40px;
+    }
+
+    .section-title {
+        text-align: center !important;
+    }
+
+    .welcome-list li {
+        justify-content: center; /* Menengahkan list di HP */
+        text-align: left;
+    }
+    
+    .welcome-image-leaf {
+        width: 100%; /* Gambar penuh di HP */
+        height: 350px; /* Tinggi disesuaikan */
+        max-width: 400px; /* Batas lebar agar tidak terlalu besar */
+    }
+}
+
+/* --- CATEGORY BANNER (KARTU MERAH) --- */
+.category-banner {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Jarak antar kartu */
+    padding: 80px 5%;
+    background-color: #fcfcfc; /* Sama dengan background body */
+    flex-wrap: wrap; /* Agar rapi di HP */
+    margin-top: -50px; /* OPSI: Jika ingin sedikit menumpuk ke header (opsional) */
+}
+
+.cat-card {
+    width: 300px;
+    height: 380px; /* Tinggi kartu */
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08); /* Bayangan halus */
+    text-align: center;
+    overflow: hidden; /* Agar tidak ada yang keluar garis */
+    transition: transform 0.3s ease;
+    position: relative; /* Penting agar ornamen bisa diposisikan di dalamnya */
+    overflow: hidden; /* Agar ornamen tidak keluar dari sudut melengkung kartu */
+}
+
+.cat-card:hover {
+    transform: translateY(-10px); /* Efek naik saat di hover */
+}
+
+/* Bagian Latar Belakang Merah Melengkung */
+.cat-bg-red {
+/* --- BAGIAN PENTING: BACKGROUND --- */
+    /* Kita gunakan teknik "Sandwich": Warna Transparan ditumpuk di atas Gambar */
+    background: 
+        /* Lapisan Atas: Warna Merah/Oranye dengan transparansi (0.85) */
+        linear-gradient(rgba(255, 61, 46, 0.85), rgba(255, 61, 46, 0.85)), 
+        /* Lapisan Bawah: Gambar Tekstur/Pola */
+        /* Anda bisa mengganti URL ini dengan gambar daun/kayu/pola lain */
+        url('img/bg1.jpg'); 
+
+    /* Pengaturan agar gambar menutupi area */
+    background-size: cover;
+    background-position: center;
+    height: 60%; /* Tinggi merah 60% dari kartu */
+    border-radius: 0 0 50% 50%; /* LENGKUNGAN BAWAH (U Shape) */
+    padding-top: 40px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 5; /* Angka lebih tinggi agar menutupi ornamen di bagian atas */
+}
+
+/* 3. Membuat Ornamen Herbal di bagian bawah kartu */
+.cat-card::after {
+    content: ""; /* Wajib ada untuk pseudo-element */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%; /* Mengisi separuh bawah kartu (bagian putih) */
+    /* gambar tanaman herbal transparan */
+    background-image: url('img/1.jpg'); 
+    
+    background-repeat: no-repeat;
+    background-position: bottom center; /* Posisi di tengah bawah */
+    background-size: contain; /* Agar gambar utuh terlihat (bisa diganti 'cover' jika ingin memenuhi area) */
+    
+    opacity: 0.2; /* PENTING: Mengatur transparansi agar jadi ornamen halus (ubah 0.1 - 1.0) */
+    z-index: 1; /* Berada di atas background putih, tapi di bawah merah */
+    pointer-events: none; /* Agar ornamen tidak menghalangi klik mouse */
+}
+
+.cat-bg-red h3 {
+    font-family: var(--font-body); /* Gunakan font body agar lebih modern */
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* --- MODAL POPUP STYLE --- */
+
+/* Latar belakang gelap transparan yang menutupi seluruh layar */
+.modal-overlay {
+    display: none; /* Tersembunyi secara default */
+    position: fixed; 
+    z-index: 10000; /* Paling depan di atas navbar */
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.6); /* Warna hitam transparan */
+    
+    /* INI KUNCINYA: EFEK BLUR PADA BACKGROUND */
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px); /* Untuk support Safari */
+    
+    /* Agar konten di tengah */
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s;
+}
+
+/* Kotak Konten Putih */
+.modal-content {
+    /* GANTI DENGAN KODE INI: */
+    /* 1. Masukkan path gambar Anda di sini */
+    background: url('img/visi_misi_motto.jpg'); 
+    /* 2. Agar gambar memenuhi seluruh kotak modal */
+    background-size: cover; 
+    /* 3. Posisi gambar di tengah */
+    background-position: center;
+
+    padding: 40px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px; /* Lebar maksimal kotak */
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    transform: scale(0.7);
+    transition: transform 0.3s ease;
+}
+
+/* Judul dalam Modal */
+.modal-content h2 {
+    color: #00180e;
+    font-family: var(--font-heading);
+    margin-bottom: 10px;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #ddd;
+    margin: 15px auto;
+    width: 50%;
+}
+
+.modal-content p {
+    /* MENEBALKAN TEKS */
+    /* font-weight: bold ; */
+    color: #000000;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Tombol Silang (Close) */
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    color: var(--primary-color);
+}
+
+/* Animasi saat muncul */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Class tambahan agar kotak membesar halus saat muncul */
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+/* Tombol See Menu */
+.cat-btn-link {
+    text-decoration: none;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.6);
+    padding: 8px 20px;
+    border-radius: 30px; /* Membuat tombol lonjong */
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cat-btn-link:hover {
+    background: white;
+    color: #ff3d2e;
+}
+
+/* Gambar Makanan */
+.cat-food-img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%; /* Membuat gambar jadi bulat piring */
+    object-fit: cover;
+    border: 5px solid white; /* List putih di pinggir gambar */
+    
+    /* TEKNIK OVERLAPPING */
+    margin-top: -80px; /* Menarik gambar ke atas agar menumpuk warna merah */
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ========================================= */
+/* OUR STORY SECTION STYLE */
+/* ========================================= */
+
+.story-section {
+    padding: 100px 5%;
+    background-image: 
+        /* Warna Putih Transparan (0.9 = 90% Putih) */
+        /* Semakin tinggi angkanya, semakin putih/samar gambarnya */
+        linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+        
+        /* Ganti URL ini dengan gambar yang sesuai kebutuhanmu */
+        url('img/bg3.jpg'); 
+
+    /* Agar gambar memenuhi seluruh area section */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* OPSIONAL: Efek Parallax (Gambar diam saat discroll) */
+    /* background-attachment: fixed; */
+}
+
+.story-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center; /* Vertikal tengah */
+    justify-content: space-between;
+    gap: 50px; /* Jarak antara teks dan gambar */
+}
+
+/* --- KOLOM KIRI (TEKS) --- */
+.story-content {
+    flex: 1; /* Lebar 50% */
+    text-align: center; /* Teks rata tengah sesuai gambar */
+    padding-right: 20px;
+}
+
+.story-title {
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+    font-weight: bold;
+}
+
+/* Garis bawah pada judul */
+.story-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%; /* Mulai dari tengah */
+    transform: translateX(-50%); /* Geser ke kiri 50% agar pas tengah */
+    width: 60px;
+    height: 3px;
+    background-color: #333;
+}
+
+.story-desc {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+/* Tombol Hijau Khusus */
+.btn-green {
+    background-color: #008000; /* Hijau sesuai gambar */
+    color: white;
+    padding: 12px 35px;
+    border-radius: 50px; /* Bentuk Pill */
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 128, 0, 0.3);
+}
+
+.btn-green:hover {
+    background-color: #006400; /* Hijau lebih tua saat hover */
+    transform: translateY(-3px);
+}
+
+/* --- KOLOM KANAN (GAMBAR) --- */
+.story-gallery {
+    flex: 1.2; /* Lebar sedikit lebih besar dari teks */
+    display: flex;
+    align-items: center; /* Agar gambar berjejer vertikal tengah */
+    justify-content: center;
+    gap: 15px; /* Jarak antar gambar */
+}
+
+.story-img-card {
+    border-radius: 50px; /* Sudut sangat melengkung */
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.story-img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Efek zoom saat hover */
+.story-img-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Ukuran Gambar Kiri & Kanan (Kecil) */
+.story-img-card.small {
+    width: 140px;
+    height: 250px;
+    margin-top: 40px; /* Sedikit turun agar efek tangga */
+}
+
+/* Ukuran Gambar Tengah (Besar) */
+.story-img-card.tall {
+    width: 160px;
+    height: 350px;
+    margin-top: -20px; /* Sedikit naik */
+    z-index: 2; /* Agar di atas jika mepet */
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 900px) {
+    .story-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .story-content {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+    
+    .story-gallery {
+        width: 100%;
+        /* Di HP mungkin gambar perlu dikecilkan sedikit */
+    }
+    
+    .story-img-card.small {
+        width: 30%;
+        height: 200px;
+    }
+    
+    .story-img-card.tall {
+        width: 35%;
+        height: 280px;
+    }
+}
+
+/* --- NEW POPULAR ITEMS SECTION (PILL SHAPE DESIGN) --- */
+
+/* Variabel Warna Oranye sesuai referensi gambar */
+:root {
+    --orange-theme: #ff6b35;
+}
+
+.popular-section {
+    padding: 80px 5%;
+    background-color: #fff; /* Background putih bersih */
+    text-align: center;
+}
+
+.popular-grid {
+    display: grid;
+    /* Membuat 3 kolom responsif */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px; /* Jarak antar kartu */
+    margin-top: 80px; /* Jarak dari judul ke kartu */
+}
+
+/* Desain Kartu Berbentuk Pil */
+.popular-card {
+    /* Bentuk lonjong vertikal */
+    border-radius: 100px; /* Bentuk Pil */
+    border: 2px solid var(--orange-theme); /* Garis pinggir oranye tipis */
+    background: white;
+    position: relative; /* Agar ornamen menempel di dalam kartu */
+    
+    /* Ganti Padding agar pas */
+    /* Padding atas besar (110px) agar teks tidak menabrak harga */
+    /* Padding bawah besar (50px) agar teks tidak menabrak tombol */
+    padding: 30px 30px 50px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Memberi ruang di atas agar gambar yang keluar tidak terpotong */
+    margin-top: 60px; 
+
+    /* Agar tinggi kartu seragam (Opsional, tapi bagus agar rapi) */
+    min-height: 350px;
+}
+
+/* --- TAMBAHKAN BAGIAN INI UNTUK ORNAMEN DI BELAKANG TEKS --- */
+.popular-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%; /* Tinggi ornamen mengisi 60% bagian bawah kartu */
+    
+   /* Gambar Background (Pastikan path benar) */
+    background-image: url('img/bg.jpg'); 
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    background-size: contain;
+    opacity: 0.15;
+    border-radius: 100px;
+    z-index: 0; 
+    pointer-events: none;
+}
+
+/* Kita perlu memastikan teks dan tombol berada di lapisan atas (z-index lebih tinggi) */
+.card-content, 
+.add-cart-btn,
+.card-img-wrapper {
+    position: relative;
+    z-index: 2; /* Agar berada di atas ornamen background */
+}
+
+/* Gambar Lingkaran di Atas */
+.card-img-wrapper img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%; /* Membuat gambar bulat sempurna */
+    object-fit: cover;
+    border: 4px solid white; /* List putih di sekeliling gambar */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    
+    /* POSISI OVERLAP KE ATAS */
+    position: absolute;
+    top: -80px; /* Menarik gambar ke atas keluar dari kartu */
+    left: 50%;
+    /* Transform awal (hanya memosisikan di tengah) */
+    transform: translateX(-50%);
+    
+    /* --- TAMBAHAN BARU UNTUK ANIMASI HALUS --- */
+    /* Ini membuat perubahan ukuran terjadi perlahan (0.3 detik), bukan kaget */
+    transition: transform 0.3s ease;
+    
+    /* Agar kursor berubah jadi telunjuk saat mengarah ke gambar (opsional) */
+    cursor: pointer;
+}
+
+.card-img-wrapper img:hover {
+    /* PENTING: Kita harus tulis ulang translateX(-50%) agar tetap di tengah.
+       Lalu tambahkan scale(1.1) untuk memperbesar ukuran 110% (sedikit besar).
+    */
+    transform: translateX(-50%) scale(1.1);
+}
+
+/* Modifikasi background agar lebih gelap khusus untuk gambar */
+.image-modal-type {
+    background-color: rgba(0, 0, 0, 0.85) !important; /* Gelap pekat */
+    cursor: zoom-out;
+}
+
+/* Gaya gambar yang tampil di tengah */
+.modal-content-img {
+    margin: auto;
+    display: block;
+    width: auto;
+    max-width: 80%; /* Maksimal lebar 80% layar */
+    max-height: 80vh; /* Maksimal tinggi 80% layar */
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    
+    /* Animasi zoom-in halus */
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Class aktif untuk memicu animasi */
+.modal-overlay.active .modal-content-img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Tombol Close Khusus Gambar */
+.close-btn-img {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    z-index: 10001;
+}
+
+.close-btn-img:hover {
+    color: var(--orange-theme);
+}
+
+/* Responsif HP */
+@media only screen and (max-width: 700px){
+    .modal-content-img {
+        width: 95%;
+    }
+    .close-btn-img {
+        top: 10px;
+        right: 20px;
+    }
+}
+
+/* Tag Harga Bulat */
+.price-tag {
+    width: 50px;
+    height: 50px;
+    background-color: var(--orange-theme);
+    color: white;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid white;
+    
+    /* POSISI OVERLAP DI BAWAH GAMBAR */
+    position: absolute;
+    top: 60px; /* Mengatur jarak dari atas kartu */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2; /* Agar berada di atas segalanya */
+}
+
+/* Konten Teks */
+.card-content {
+    /* Memberi jarak agar teks tidak tertutup gambar & harga */
+    margin-top: 130px; 
+    text-align: center;
+    flex-grow: 1; /* Agar konten mengisi ruang kosong */
+}
+
+.card-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card-content p {
+    color: #777;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Rating Bintang */
+.rating {
+    color: var(--orange-theme); /* Warna bintang oranye */
+    margin-bottom: 20px;
+}
+
+/* Tombol Add to Cart */
+.add-cart-btn {
+    background-color: var(--orange-theme);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px; /* Tombol bentuk pil */
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+    
+    /* POSISI OVERLAP DI BAWAH */
+    position: absolute;
+    bottom: -20px; /* Menarik tombol keluar sedikit ke bawah */
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap; /* Mencegah teks tombol turun baris */
+}
+
+.add-cart-btn:hover {
+    background-color: #e65a28; /* Warna sedikit lebih gelap saat hover */
+    transform: translateX(-50%) translateY(-2px); /* Efek naik sedikit */
+}
+
+/* Opsi Tombol Hitam (seperti di contoh gambar tengah) */
+.add-cart-btn.btn-black {
+    background-color: #222;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.add-cart-btn.btn-black:hover {
+    background-color: #000;
+}
+
+/* Responsive untuk HP */
+@media (max-width: 768px) {
+    .popular-grid {
+        grid-template-columns: 1fr; /* 1 kolom di HP */
+        padding: 0 20px;
+    }
+    .popular-card {
+        margin-bottom: 60px; /* Jarak tambahan antar kartu di HP karena ada tombol keluar */
+    }
+}
+/* TOP PRODUCTS */
+.top-products {
+    padding: 20px 10%;
+    background-color: #f9f9f9;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: #1a1a1a; /* Background kartu gelap */
+    color: white;
+    position: relative;
+    overflow: hidden;
+    padding: 15px;
+}
+
+.product-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 15px 0 0 0;
+    position: relative;
+}
+
+.price {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.product-info h3 {
+    margin: 5px 0 15px 0;
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-btn {
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+    padding: 5px 15px;
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+
+.info-icon {
+    color: #666;
+    cursor: pointer;
+}
+
+/* PROMO SECTION */
+.promo-section {
+    background: url('img/1.jpg') no-repeat center center/cover;
+    padding: 80px 10%;
+    text-align: center;
+    position: relative;
+    margin-top: 50px;
+}
+
+/* Overlay putih transparan agar teks terbaca */
+.promo-section::before {
+    content: '';
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(255,255,255,0.85);
+}
+
+.promo-content {
+    position: relative;
+    z-index: 1;
+}
+
+.promo-content h2 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.promo-content p {
+    margin-bottom: 30px;
+    color: #555;
+    font-style: italic;
+}
+
+/* EXPLORE MORE */
+.explore-section {
+    padding: 50px 10%;
+    text-align: center;
+}
+
+.categories {
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ddd;
+    display: inline-block;
+}
+
+.cat-btn {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: #777;
+    position: relative;
+}
+
+.cat-btn.active {
+    color: var(--text-dark);
+    font-weight: bold;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.explore-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* ========================================= */
+/* STYLE FOOTER DARK ELEGANT */
+/* ========================================= */
+
+.dark-footer {
+background: 
+        /* Warna Biru Gelap Transparan (0.9 = 90% Gelap) */
+        /* Ini wajib agar teks putih/emas tetap kontras dan terbaca */
+        linear-gradient(rgba(11, 15, 25, 0.9), rgba(11, 15, 25, 0.9)), 
+        
+        /* Gambar Background Anda */
+        /* Ganti URL ini dengan gambar tekstur/restoran/dapur */
+        url('img/gojo3.jpg'); 
+
+    /* Pengaturan agar gambar pas */
+    background-size: cover;       /* Memenuhi seluruh area footer */
+    background-position: center;  /* Posisi di tengah */
+    background-repeat: no-repeat;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- BAGIAN 1: STRIP KONTAK --- */
+.footer-contact-strip {
+    padding: 60px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Garis pemisah tipis */
+}
+
+.footer-contact-grid {
+    display: flex;
+    justify-content: space-around; /* Menyebar rata */
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Lingkaran Ikon */
+.icon-circle {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #c5a059; /* Warna Emas */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #c5a059;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.contact-item:hover .icon-circle {
+    background-color: #c5a059;
+    color: #0b0f19;
+}
+
+/* Teks Kontak */
+.contact-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-text .label {
+    font-size: 0.7rem;
+    color: #c5a059; /* Warna label Emas */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.contact-text .value {
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* --- BAGIAN 2: LOGO & NAVIGASI --- */
+.footer-main-content {
+    padding: 50px 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo h2 {
+    font-family: 'Playfair Display', serif; /* Font logo klasik */
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.footer-logo span {
+    color: #c5a059; /* Titik warna emas */
+}
+
+/* Social Icons */
+.footer-socials {
+    margin-bottom: 30px;
+}
+
+.footer-socials a {
+    color: #fff;
+    margin: 0 10px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.footer-socials a:hover {
+    color: #c5a059;
+}
+
+/* Footer Menu */
+.footer-nav {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-nav a {
+    text-decoration: none;
+    color: #cccccc;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.footer-nav a:hover {
+    color: #c5a059;
+}
+
+/* --- BAGIAN 3: COPYRIGHT --- */
+.footer-bottom {
+    padding: 20px 0;
+    text-align: center;
+    background-color: #0b0f19; /* Bisa dibedakan sedikit jika mau */
+}
+
+.footer-bottom p {
+    font-size: 0.75rem;
+    color: #777;
+    margin: 0;
+}
+
+/* RESPONSIVE (HP) */
+@media (max-width: 768px) {
+    .footer-contact-grid {
+        flex-direction: column;
+        align-items: flex-start; /* Rata kiri di HP */
+        padding-left: 20px;
+    }
+
+    .contact-item {
+        width: 100%;
+    }
+
+    .footer-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .explore-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; } /* Sederhana: sembunyikan menu di mobile */
+}
+
+
+/* Responsive untuk HP */
+@media (max-width: 768px) {
+    .category-banner {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* --- BAGIAN PENTING AGAR RESPONSIF (HP) --- */
+
+/* Reset & Box Sizing (Wajib) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Grid System untuk Produk agar susun ke bawah di HP */
+.popular-grid {
+    display: grid;
+    /* Otomatis 1 kolom di HP, 3 kolom di Laptop */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+/* Grid System untuk Footer agar susun ke bawah di HP */
+.footer-contact-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap; /* Ini yang bikin turun ke bawah */
+    gap: 30px;
+}
+
+/* Penyesuaian Khusus Layar Kecil (Mobile) */
+@media (max-width: 768px) {
+    /* Navbar: Sembunyikan menu atau atur ulang (Sederhana) */
+    .nav-links { 
+        display: none; /* Sementara disembunyikan agar tidak berantakan */
+        /* Anda butuh script hamburger menu untuk menampilkannya di HP */
+    }
+    
+    /* Judul Hero diperkecil */
+    .hero-content h1 { font-size: 2.5rem; }
+    
+    /* Kategori Visi Misi jadi 1 kolom */
+    .category-banner { flex-direction: column; align-items: center; }
+    
+    /* Footer Rata Kiri */
+    .footer-contact-grid { flex-direction: column; align-items: flex-start; }
+}

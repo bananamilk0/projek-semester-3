@@ -1,0 +1,125 @@
+/* --- LAYOUT GRID UTAMA --- */
+.stats-dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Kolom Kiri Lebar, Kanan Kecil */
+    gap: 30px;
+    padding-bottom: 50px;
+}
+
+/* --- 3 KARTU UTAMA (TOP CARDS) --- */
+.top-cards {
+    grid-column: 1 / -1; /* Memenuhi lebar penuh */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 Kolom Rata */
+    gap: 25px;
+    margin-bottom: 10px;
+}
+
+.mini-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.mini-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+.mini-info h3 { font-size: 2rem; margin-bottom: 5px; color: #333; font-weight: 700; }
+.mini-info p { color: #888; font-size: 0.95rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Ikon Background Transparan Besar */
+.bg-icon {
+    position: absolute;
+    right: -10px; bottom: -10px;
+    font-size: 5rem;
+    opacity: 0.1;
+    transform: rotate(-15deg);
+}
+
+/* Lingkaran Progress Kecil */
+.progress-circle {
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-weight: 700; font-size: 0.9rem;
+    background: #fff;
+    z-index: 2;
+}
+
+/* Warna Spesifik Kategori */
+/* 1. BIASA (BIRU) */
+.card-biasa .progress-circle { border: 5px solid #e1f0ff; color: #2952e3; border-top-color: #2952e3; }
+.card-biasa .bg-icon { color: #2952e3; }
+
+/* 2. PROMO (MERAH) */
+.card-promo .progress-circle { border: 5px solid #ffe2e5; color: #f64e60; border-top-color: #f64e60; }
+.card-promo .bg-icon { color: #f64e60; }
+
+/* 3. BESTSELLER (KUNING) */
+.card-best .progress-circle { border: 5px solid #fff4de; color: #ffa800; border-top-color: #ffa800; }
+.card-best .bg-icon { color: #ffa800; }
+
+
+/* --- GRAFIK CHART AREA --- */
+.chart-card {
+    background: white; border-radius: 25px; padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    position: relative; overflow: hidden;
+}
+
+.chart-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 25px;
+}
+.chart-header h3 { font-size: 1.2rem; color: #333; font-weight: 700; }
+
+/* Tombol Periode */
+.period-btn {
+    padding: 8px 15px; background: #f8f9fd; border-radius: 10px;
+    border: none; color: #666; cursor: pointer; font-size: 0.85rem; font-weight: 500;
+}
+
+/* SVG Chart Container */
+.svg-chart-container { width: 100%; height: 220px; position: relative; }
+.svg-grid { stroke: #f0f0f0; stroke-width: 1; stroke-dasharray: 5,5; } /* Garis putus-putus halus */
+
+/* --- PIE CHART (LINGKARAN) --- */
+.pie-wrapper { position: relative; width: 180px; height: 180px; margin: 10px auto; }
+.pie-chart {
+    width: 100%; height: 100%; border-radius: 50%;
+    transition: transform 0.5s ease;
+}
+.pie-chart:hover { transform: scale(1.05); }
+
+.pie-inner {
+    position: absolute; width: 130px; height: 130px;
+    background: white; border-radius: 50%;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.pie-inner h2 { font-size: 2rem; color: #333; margin: 0; font-weight: 800; }
+.pie-inner span { font-size: 0.8rem; color: #999; }
+
+.pie-legend { display: flex; justify-content: center; gap: 15px; margin-top: 25px; font-size: 0.85rem; }
+.legend-item { display: flex; align-items: center; color: #666; font-weight: 500; }
+.dot { width: 12px; height: 12px; border-radius: 4px; margin-right: 8px; }
+
+/* Warna Dot Legend */
+.dot-biasa { background: #2952e3; }
+.dot-promo { background: #f64e60; }
+.dot-best { background: #ffa800; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .stats-dashboard { grid-template-columns: 1fr; }
+    .top-cards { grid-template-columns: 1fr; } /* Stack di HP */
+}
